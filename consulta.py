@@ -20,6 +20,56 @@ from fpdf import FPDF
 
 
 def main():
+    def destacar_linha(row):
+        # Define a cor de fundo e do texto conforme a condição
+        if row['Localidade'].find('SBJI') > 0:
+            PPP=1
+        if row['Localidade'].find('BKN') > 0 or row['Localidade'].find('OVC') > 0:
+            if (row['Localidade'].find('BKN') )> 0:
+
+
+                if int(row['Localidade'][row['Localidade'].find('BKN')+3:(row['Localidade'].find('BKN')+6)]) <=15:
+
+                    return ['background-color: #ffcccc; color: #900000'] * len(row)
+            else:
+                if int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) <= 15:
+                    return ['background-color: #ffcccc; color: #900000'] * len(row)
+
+        else:
+            if (row['Localidade'].find(' 5000 ') > 0 or row['Localidade'].find(' 4900 ')>0 or row['Localidade'].find(' 4800 ') > 0\
+                or row['Localidade'].find(' 4700 ')>0 or row['Localidade'].find(' 4600 ') > 0\
+                or row['Localidade'].find(' 4500 ')>0 or row['Localidade'].find(' 4400 ') > 0\
+                or row['Localidade'].find(' 4300 ')>0 or row['Localidade'].find(' 4200 ') > 0\
+                or row['Localidade'].find(' 4100 ')>0 or row['Localidade'].find(' 4000 ') > 0\
+                or row['Localidade'].find(' 3900 ')>0 or row['Localidade'].find(' 3800 ') > 0\
+                or row['Localidade'].find(' 3500 ')>0 or row['Localidade'].find(' 3400 ') > 0\
+                or row['Localidade'].find(' 3700 ')>0 or row['Localidade'].find(' 3600 ') > 0\
+                or row['Localidade'].find(' 3300 ')>0 or row['Localidade'].find(' 3200 ') > 0\
+                or row['Localidade'].find(' 3100 ')>0 or row['Localidade'].find(' 3000 ') > 0\
+                or row['Localidade'].find(' 2900 ')>0 or row['Localidade'].find(' 2800 ') > 0\
+                or row['Localidade'].find(' 2700 ')>0 or row['Localidade'].find(' 2600 ') > 0\
+                or row['Localidade'].find(' 2500 ')>0 or row['Localidade'].find(' 2400 ') > 0\
+                or row['Localidade'].find(' 2300 ')>0 or row['Localidade'].find(' 2200 ') > 0\
+                or row['Localidade'].find(' 2100 ')>0 or row['Localidade'].find(' 2000 ') > 0\
+                or row['Localidade'].find(' 1900 ')>0 or row['Localidade'].find(' 1800 ') > 0\
+                or row['Localidade'].find(' 1700 ')>0 or row['Localidade'].find(' 1600 ') > 0\
+                or row['Localidade'].find(' 1500 ')>0 or row['Localidade'].find(' 1400 ') > 0\
+                or row['Localidade'].find(' 1300 ')>0 or row['Localidade'].find(' 1200 ') > 0\
+                or row['Localidade'].find(' 1100 ')>0 or row['Localidade'].find(' 1000 ') > 0\
+                or row['Localidade'].find(' 0900 ')>0 or row['Localidade'].find(' 0800 ') > 0\
+                or row['Localidade'].find(' 0700 ')>0 or row['Localidade'].find(' 0600 ') > 0\
+                or row['Localidade'].find(' 0500 ')>0 or row['Localidade'].find(' 0400 ') > 0\
+                or row['Localidade'].find(' 0300 ')>0 or row['Localidade'].find(' 0200 ') > 0\
+                or row['Localidade'].find(' 0100 ')>0 or row['Localidade'].find(' 0050 ') > 0): #and row['Localidade'].find('KT')<=0:
+
+                return ['background-color: #fff3cd; color: #856404'] * len(row)
+            else:
+
+                return ['background-color: transparent; color: #000000'] * len(row)
+
+            return ['background-color: transparent; color: #000000'] * len(row)
+        return [''] * len(row)
+    
     def gerar_pdf(dataframe):
         pdf = FPDF(orientation="L", unit="mm", format="A4")  # "L" = Paisagem (ajuda com muitas colunas)
         pdf.add_page()
@@ -378,7 +428,10 @@ def main():
 
                 #st.dataframe(df, height=1000, hide_index=True)
                 #st.dataframe(df[["Localidade", "Data/hora"]] , hide_index=True)
-                st.dataframe(df, use_container_width=True,height=1000,hide_index=True)
+                #st.dataframe(df, use_container_width=True,height=1000,hide_index=True)
+                df = df.reset_index(drop=True)
+                df_estilizado = df.style.apply(destacar_linha, axis=1)
+                st.dataframe(df_estilizado,use_container_width=True,height=1000,hide_index=True)
                 # st.dataframe(df.set_index(df.columns[0]))
 
             else:
