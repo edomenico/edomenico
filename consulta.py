@@ -75,7 +75,7 @@ def main():
         pdf.add_page()
         pdf.set_font("Helvetica", size=9)
         for i in range(1, 1):
-            pdf.cell(0, 10, 'URL:', new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, 'URL: https://api redemet.decea.mil.br/mensagens/taf/SBRD,SBVH,SBJI,SBRB,SBCY,SBPV,SBCZ,SBTT ', new_x="LMARGIN", new_y="NEXT")
 
         # Cria tabela nativa que ajusta larguras e quebra linhas automaticamente
         with pdf.table(col_widths=(1000, 300, 0)) as table:
