@@ -395,9 +395,17 @@ def main():
 
                     else:
                             if tipo == "Metar":
-                                arquivopdf = str(datai.day) + str(datai.month) + str(datai.year)[2:4] + str(horai)[0:2] + ' METAR AREA ' + str(area)
+                                if datai.day < 10:
+                                    arquivopdf='0'+str(datai.day)+str(datai.month)+str(datai.year)[2:4]+str(horai)[0:2] +'Z TAF AREA '+ str(area) +' CONSULTA REDEMET'
+                                else:
+                                    
+                                    arquivopdf=str(datai.day)+str(datai.month)+str(datai.year)[2:4]+str(horai)[0:2] +'Z TAF AREA '+ str(area) +' CONSULTA REDEMET'
                             else:
-                                arquivopdf=str(datai.day)+str(datai.month)+str(datai.year)[2:4]+str(horai)[0:2] +'Z TAF AREA '+ str(area) +' CONSULTA REDEMET'
+                                if datai.day < 10:
+                                    arquivopdf='0'+str(datai.day)+str(datai.month)+str(datai.year)[2:4]+str(horai)[0:2] +'Z TAF AREA '+ str(area) +' CONSULTA REDEMET'
+                                else:
+                                    
+                                    arquivopdf=str(datai.day)+str(datai.month)+str(datai.year)[2:4]+str(horai)[0:2] +'Z TAF AREA '+ str(area) +' CONSULTA REDEMET'
                         
 
                         #st.button("Limpar", disabled=is_locked)
