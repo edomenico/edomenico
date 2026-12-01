@@ -76,7 +76,7 @@ def main():
         pdf.set_font("Helvetica", size=9)
         for i in range(1, 5):
             pdf.cell(0, 10, 'URL: https://api redemet.decea.mil.br/mensagens/taf/SBRD,SBVH,SBJI,SBRB,SBCY,SBPV,SBCZ,SBTT,SBIZ,SBMA,SBCJ,SBHT,SBTB,SBOI,SBBE,SBMQ,SBSN,SBSO,SBSI,SBAT,SBIH,SBMY,S BTF,SBUA,SBEG,SBBV?api_key={CHAVE API}&data_ini=2026120118&data_fim=2026120118 ', new_x="LMARGIN", new_y="NEXT")
-
+        pdf.cell(0, 8, "SBMY,SBTF,SBUA,SBEG,SBBV?api_key={CHAVE API}&data_ini=2026120118&data_fim=2026120118", new_x="LMARGIN", new_y="NEXT")
         # Cria tabela nativa que ajusta larguras e quebra linhas automaticamente
         with pdf.table(col_widths=(1000, 300, 0)) as table:
             # Cabeçalho
