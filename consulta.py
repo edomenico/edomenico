@@ -412,7 +412,7 @@ def main():
 
                         #st.button("Limpar", disabled=is_locked)
                         #st.button("Salvar pdf", use_container_width=True):
-                    arquivopdf = hashlib.sha256(arquivopdf).hexdigest()
+                    
                     
                     if clicou == True:
                             st.download_button(
