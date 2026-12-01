@@ -9,6 +9,8 @@ beautifulsoup4
 virocon
 lxml
 fpdf2
+hashlib
+
 
 
 
