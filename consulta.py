@@ -67,7 +67,7 @@ def main():
 
                 return ['background-color: transparent; color: #000000'] * len(row)
 
-            return ['background-color: transparent; color: #000000'] * len(row)
+        return ['background-color: transparent; color: #000000'] * len(row)
         return [''] * len(row)
     
     def gerar_pdf(dataframe):
