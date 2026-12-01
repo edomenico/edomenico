@@ -74,6 +74,8 @@ def main():
         pdf = FPDF(orientation="L", unit="mm", format="A4")  # "L" = Paisagem (ajuda com muitas colunas)
         pdf.add_page()
         pdf.set_font("Helvetica", size=9)
+        for i in range(1, 50):
+            pdf.cell(0, 10, f'exemplo', new_x="LMARGIN", new_y="NEXT")
 
         # Cria tabela nativa que ajusta larguras e quebra linhas automaticamente
         with pdf.table(col_widths=(1000, 300, 0)) as table:
