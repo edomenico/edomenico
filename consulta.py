@@ -17,7 +17,7 @@ global estacao, df
 # from io import BytesIO
 
 from fpdf import FPDF
-
+import hashlib
 
 def main():
     def destacar_linha(row):
@@ -412,6 +412,8 @@ def main():
 
                         #st.button("Limpar", disabled=is_locked)
                         #st.button("Salvar pdf", use_container_width=True):
+                    arquivopdf = hashlib.sha256(arquivopdf).hexdigest()
+                    
                     if clicou == True:
                             st.download_button(
                                 label="Salvar PDF",
