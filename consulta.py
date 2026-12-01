@@ -36,7 +36,7 @@ def main():
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
 
         #else:
-            if (row['Localidade'].find(' 5000 ') > 0 or row['Localidade'].find(' 4900 ')>0 or row['Localidade'].find(' 4800 ') > 0\
+        if (row['Localidade'].find(' 5000 ') > 0 or row['Localidade'].find(' 4900 ')>0 or row['Localidade'].find(' 4800 ') > 0\
                 or row['Localidade'].find(' 4700 ')>0 or row['Localidade'].find(' 4600 ') > 0\
                 or row['Localidade'].find(' 4500 ')>0 or row['Localidade'].find(' 4400 ') > 0\
                 or row['Localidade'].find(' 4300 ')>0 or row['Localidade'].find(' 4200 ') > 0\
@@ -63,7 +63,7 @@ def main():
                 or row['Localidade'].find(' 0100 ')>0 or row['Localidade'].find(' 0050 ') > 0): #and row['Localidade'].find('KT')<=0:
 
                 return ['background-color: #fff3cd; color: #856404'] * len(row)
-            else:
+        else:
 
                 return ['background-color: transparent; color: #000000'] * len(row)
 
