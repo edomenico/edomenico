@@ -35,7 +35,7 @@ def main():
                 if int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) <= 15:
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
 
-        else:
+        #else:
             if (row['Localidade'].find(' 5000 ') > 0 or row['Localidade'].find(' 4900 ')>0 or row['Localidade'].find(' 4800 ') > 0\
                 or row['Localidade'].find(' 4700 ')>0 or row['Localidade'].find(' 4600 ') > 0\
                 or row['Localidade'].find(' 4500 ')>0 or row['Localidade'].find(' 4400 ') > 0\
