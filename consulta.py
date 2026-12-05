@@ -65,8 +65,11 @@ def main():
             return ['background-color: #fff3cd; color: #856404'] * len(row)
             #else:
         if (row['Localidade'].find('RA') > 0 or row['Localidade'].find('TCU') > 0 or row['Localidade'].find('-RA') > 0\
-                        or row['Localidade'].find('VCTS')>0 or row['Localidade'].find('TS') > 0\
-                        or row['Localidade'].find('SH')>0 or row['Localidade'].find('BC') > 0):
+                        or row['Localidade'].find('VCTS')>0 or row['Localidade'].find('TS') > 0 \
+                        or row['Localidade'].find('+RA') > 0 or row['Localidade'].find('+SHRA') > 0 \
+                        or row['Localidade'].find('-SHRA') > 0 or row['Localidade'].find('SHRA') > 0 \
+                        or row['Localidade'].find('+DZ') > 0 or row['Localidade'].find('-DZ') > 0 \
+                        or row['Localidade'].find('DZ')>0 or row['Localidade'].find('BC') > 0):
             return ['background-color: #d1e7dd; color: #0f5132'] * len(row)
         else:
             return ['background-color: transparent; color: #000000'] * len(row)
