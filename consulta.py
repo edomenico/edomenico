@@ -66,7 +66,7 @@ def main():
             else:
                 if (row['Localidade'].find('RA') > 0 or row['Localidade'].find('TCU') > 0 or row['Localidade'].find('DZ')) > 0\
                         or row['Localidade'].find('VC')>0 or row['Localidade'].find('TS') > 0\
-                        or row['Localidade'].find('SH')>0 or row['Localidade'].find('BC') > 0\:
+                        or row['Localidade'].find('SH')>0 or row['Localidade'].find('BC') > 0\):
                     return ['background-color: #d1e7dd; color: #0f5132'] * len(row)
                 else:
                     return ['background-color: transparent; color: #000000'] * len(row)
