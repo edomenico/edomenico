@@ -161,7 +161,8 @@ def main():
         data_hora1 = datetime.combine(datai, horai)
         data_hora2 = datetime.combine(dataf, horaf)
         diferenca = data_hora2 - data_hora1
-        intervalo = int(str(diferenca).split(":")[0])
+        #intervalo = int(str(diferenca).split(":")[0])
+        intervalo =int(diferenca.total_seconds() // 3600)
         horainicialint = int(str(horai).split(":")[0])
         horafinalint = int(str(horaf).split(":")[0])
 
