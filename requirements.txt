@@ -1,0 +1,16 @@
+streamlit
+pandas
+DateTime
+plotly
+numpy
+requests
+bs4
+beautifulsoup4
+virocon
+lxml
+fpdf2
+
+
+
+
+
