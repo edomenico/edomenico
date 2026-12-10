@@ -339,6 +339,7 @@ def main():
         if row['Localidade'].find('SB') > 0:
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
+            arquivo_audio = "saida_voz.mp3"
             texto=("Atenção " + nome_estacao)
             engine = pyttsx3.init()
             engine.setProperty('rate', 160)
