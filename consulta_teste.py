@@ -352,7 +352,14 @@ def main():
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
             texto = ("Olá, testando áudio no Streamlit.")
-            audio(texto)
+            placeholder_audio = st.empty()
+        
+            tts = gTTS(text=texto, lang="pt", tld="com.br")
+            audio_bytes = io.BytesIO()
+            tts.write_to_fp(audio_bytes)
+            audio_bytes.seek(0)
+            
+            placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
             
             
            
