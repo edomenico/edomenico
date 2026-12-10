@@ -340,28 +340,15 @@ def main():
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
             texto = ("Olá, testando áudio no Streamlit.")
-            arquivo_audio = "saida_voz.mp3"
-    
-            # Inicializa o motor (no Linux/Streamlit Cloud ele usará o espeak-ng)
-            engine = pyttsx3.init()
-            vozes = engine.getProperty('voices')
-        for voz in vozes:
-            # Procura por 'pt' ou 'portuguese' no ID ou nome da voz
-            if 'portuguese' in voz.name.lower() or 'pt' in voz.id.lower():
-                engine.setProperty('voice', voz.id)
-                break
+            tts = gTTS(text=texto, lang="pt", tld="com.br")
+            audio_bytes = io.BytesIO()
+            tts.write_to_fp(audio_bytes)
+            audio_bytes.seek(0)
+
+  st.audio(audio_bytes, format="audio/mp3", autoplay=True)
             
-            # Opcional: ajustar velocidade ou voz
-            engine.setProperty('rate', 160)
             
-            # Salva o áudio em um arquivo no servidor
-            engine.save_to_file(texto, arquivo_audio)
-            engine.runAndWait()
-            
-            # Verifica se o arquivo foi criado e reproduz no navegador do usuário
-            if os.path.exists(arquivo_audio):
-                st.audio(arquivo_audio, format="audio/mp3", autoplay=True)
-            friend.say("Atenção " + nome_estacao)
+           
 
 
 
