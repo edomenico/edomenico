@@ -20,57 +20,417 @@ from fpdf import FPDF
 import hashlib
 
 def main():
+    def obter_tempopresente(linha):
+        tempo_presente=""
+
+        if (linha.find(' RA ')) > 0:
+            tempo_presente="Chuva moderada"
+        elif (linha.find(' -RA ')) > 0:
+            tempo_presente = "Chuva leve"
+        elif (linha.find(' +RA ')) > 0:
+            tempo_presente = "Chuva forte"
+        elif (linha.find(' FG ')) > 0:
+            tempo_presente = "Nevoeiro"
+        elif (linha.find(' -DZ ')) > 0:
+            tempo_presente = "Chuvisco leve"
+        elif (linha.find( '+DZ ')) > 0:
+            tempo_presente = "Chuvisco forte"
+        elif (linha.find(' DZ ')) > 0:
+            tempo_presente = "Chuvisco moderado"
+        elif (linha.find(' TS ')) > 0:
+            tempo_presente = "Trovoada"
+        elif (linha.find(' -TSRA ')) > 0:
+            tempo_presente = "Trovoada com chuva leve"
+        elif (linha.find(' +TSRA ')) > 0:
+            tempo_presente = "Trovoada com chuva forte"
+        elif (linha.find(' TSRA ')) > 0:
+            tempo_presente = "Trovoada com chuva moderada"
+        elif (linha.find(' BR ')) > 0:
+            tempo_presente = "Névoa Úmida"
+        elif (linha.find(' HZ ')) > 0:
+            tempo_presente = "Névoa seca"
+        elif (linha.find(' FU' ))> 0:
+            tempo_presente = "Fumaça"
+        elif (linha.find(' VCTS ')) > 0:
+            tempo_presente = "Trovoada na vizinhança"
+        elif (linha.find(' SHRA ')) > 0:
+            tempo_presente = "Pancadas de chuva moderada"
+        elif (linha.find(' -SHRA ')) > 0:
+            tempo_presente = "Pancadas de chuva leve"
+        elif (linha.find(' +SHRA ' )) > 0:
+            tempo_presente = "Pancadas de chuva forte"
+        elif (linha.find(' VCSH' )) > 0:
+            tempo_presente = "Pancadas de chuva na vizinhança"
+        elif (linha.find( ' BCFG' )) > 0:
+            tempo_presente = "Banco de nevoeiro"
+        elif (linha.find( ' RETS ' )) > 0:
+            tempo_presente = "Trovoada no tempo passado"
+        return tempo_presente
+
+
+    def obter_estacao(nome):
+        if nome=='JR':
+            nome_extenso = "Jacarepaguá"
+        elif nome=='MI':
+            nome_extenso="Marica"
+        elif nome=='ES':
+            nome_extenso = "São Pedro da Aldeia"
+        elif nome=='ME':
+            nome_extenso="Macaé"
+        elif nome=='FS':
+            nome_extenso = "Farol de São Tomé"
+        elif nome=='CP':
+            nome_extenso="Campos"
+        elif nome=='RJ':
+            nome_extenso = "Santos Dumont"
+        elif nome=='CB':
+            nome_extenso="Cabo Frio"
+        elif nome=='VT':
+            nome_extenso = "Vitória"
+        elif nome=='PS':
+            nome_extenso="Porto Seguro"
+        elif nome=='GL':
+            nome_extenso = "Galeão"
+        elif nome=='NT':
+            nome_extenso="Natal"
+        elif nome=='MS':
+            nome_extenso = "Mossoró"
+        elif nome=='AC':
+            nome_extenso="Aracati"
+        elif nome=='JE':
+            nome_extenso = "Jericoacara"
+        elif nome=='PB':
+            nome_extenso="Parnaíba"
+        elif nome=='AR':
+            nome_extenso = "Aracaju"
+        elif nome=='MO':
+            nome_extenso="Maceió"
+        elif nome=='RF':
+            nome_extenso = "Recife"
+        elif nome=='JP':
+            nome_extenso="João Pessoa"
+        elif nome=='SG':
+            nome_extenso = "São Gonçalo do Amarante"
+        elif nome=='FZ':
+            nome_extenso="Fortaleza"
+        elif nome=='SL':
+            nome_extenso = "São Luis"
+        elif nome=='TE':
+            nome_extenso="Teresina"
+        elif nome=='JU':
+            nome_extenso = "Juazeiro do Norte"
+        elif nome=='KG':
+            nome_extenso="Campina Grande"
+        elif nome=='FN':
+            nome_extenso = "Fernando de Noronha"
+        elif nome=='PL':
+            nome_extenso="Petrolina"
+        elif nome=='PJ':
+            nome_extenso = "Palmas"
+
+
+
+
+        elif nome == 'RD':
+            nome_extenso = "Rodonópoles"
+        elif nome == 'VH':
+            nome_extenso = "Vilhena"
+        elif nome == 'JI':
+            nome_extenso = "Ji Paraná"
+        elif nome == 'RB':
+            nome_extenso = "Rio Branco"
+        elif nome == 'CY':
+            nome_extenso = "Cuiabá"
+        elif nome == 'PV':
+            nome_extenso = "Porto Velho"
+        elif nome == 'CZ':
+            nome_extenso = "Cruzeiro do Sul"
+        elif nome == 'TT':
+            nome_extenso = "Tabatinga"
+        elif nome == 'IZ':
+            nome_extenso = "Imperatriz"
+        elif nome == 'MA':
+            nome_extenso = "Maraba"
+        elif nome == 'CJ':
+            nome_extenso = "Caraja"
+        elif nome == 'HT':
+            nome_extenso = "Altamira"
+        elif nome == 'TB':
+            nome_extenso = "Trombetas"
+        elif nome == 'OI':
+            nome_extenso = "Oiapoque"
+        elif nome == 'BE':
+            nome_extenso = "Belém"
+        elif nome == 'MQ':
+            nome_extenso = "Macapá"
+        elif nome == 'SN':
+            nome_extenso = "Santarém"
+        elif nome == 'SO':
+            nome_extenso = "Sorriso"
+        elif nome == 'SI':
+            nome_extenso = "Sinope"
+        elif nome == 'AT':
+            nome_extenso = "Alta Floresta"
+        elif nome == 'IH':
+            nome_extenso = "Itaituba"
+        elif nome == 'MY':
+            nome_extenso = "Manicoré"
+        elif nome == 'TF':
+            nome_extenso = "Tefé"
+        elif nome == 'UY':
+            nome_extenso = "Porto Urucu"
+        elif nome == 'UA':
+            nome_extenso = "São Gabriel da Cachoeira"
+        elif nome == 'EG':
+            nome_extenso = "Eduardo Gomes"
+        elif nome == 'BV':
+            nome_extenso = "Boa Vista"
+
+        return nome_extenso
+    def obter_visibilidade(linha):
+        if (linha.find(' 5000 ')) > 0:
+            visibilidade = "cinco mil"
+        elif (linha.find(' 4900 ')) > 0:
+            visibilidade = "quatro mil e novecentos"
+        elif (linha.find(' 4800 ')) > 0:
+            visibilidade = "quatro mil e oitocentos"
+        elif (linha.find(' 4700 ')) > 0:
+            visibilidade = "quatro mil e setecentos"
+        elif (linha.find(' 4600 ')) > 0:
+            visibilidade = "quatro mil e seiscentos"
+        elif (linha.find(' 4500 ')) > 0:
+            visibilidade = "quatro mil e quinhentos"
+        elif (linha.find(' 4400 ')) > 0:
+            visibilidade = "quatro mil e quatrocentos"
+        elif (linha.find(' 4300 ')) > 0:
+            visibilidade = "quatro mil e trezentos"
+        elif (linha.find(' 4200 ')) > 0:
+            visibilidade = "quatro mil e duzentos"
+        elif (linha.find(' 4100 ')) > 0:
+            visibilidade = "quatro mil e cem"
+        elif (linha.find(' 4000 ')) > 0:
+            visibilidade = "quatro mil "
+        elif (linha.find(' 3900 ')) > 0:
+            visibilidade = "três mil e novecentos"
+        elif (linha.find(' 3800 ')) > 0:
+            visibilidade = "três mil e oitocentos"
+        elif (linha.find(' 3700 ')) > 0:
+            visibilidade = "três mil e setecentos"
+        elif (linha.find(' 3600 ')) > 0:
+            visibilidade = "três mil e seiscentos"
+        elif (linha.find(' 3500 ')) > 0:
+            visibilidade = "três mil e quinhentos"
+        elif (linha.find(' 3400 ')) > 0:
+            visibilidade = "três mil e quatrocentos"
+        elif (linha.find(' 3300 ')) > 0:
+            visibilidade = "três mil e trezentos"
+        elif (linha.find(' 3200 ')) > 0:
+            visibilidade = "três mil e duzentos"
+        elif (linha.find(' 3100 ')) > 0:
+            visibilidade = "três mil e cem"
+        elif (linha.find(' 3000 ')) > 0:
+            visibilidade = "três mil"
+
+        elif (linha.find(' 2900 ')) > 0:
+            visibilidade = "dois mil e novecentos"
+        elif (linha.find(' 2800 ')) > 0:
+            visibilidade = "dois mil e oitocentos"
+        elif (linha.find(' 2700 ')) > 0:
+            visibilidade = "dois mil e setecentos"
+        elif (linha.find(' 2600 ')) > 0:
+            visibilidade = "dois mil e seiscentos"
+        elif (linha.find(' 2500 ')) > 0:
+            visibilidade = "dois mil e quinhentos"
+        elif (linha.find(' 2400 ')) > 0:
+            visibilidade = "dois mil e quatrocentos"
+        elif (linha.find(' 2300 ')) > 0:
+            visibilidade = "dois mil e trezentos"
+        elif (linha.find(' 2200 ')) > 0:
+            visibilidade = "dois mil e duzentos"
+        elif (linha.find(' 2100 ')) > 0:
+            visibilidade = "dois mil e cem"
+        elif (linha.find(' 2000 ')) > 0:
+            visibilidade = "dois mil"
+
+        elif (linha.find(' 1900 ')) > 0:
+            visibilidade = "mil e novecentos"
+        elif (linha.find(' 1800 ')) > 0:
+            visibilidade = "mil e oitocentos"
+        elif (linha.find(' 1700 ')) > 0:
+            visibilidade = "mil e setecentos"
+        elif (linha.find(' 1600 ')) > 0:
+            visibilidade = "mil e seiscentos"
+        elif (linha.find(' 1500 ')) > 0:
+            visibilidade = "mil e quinhentos"
+        elif (linha.find(' 1400 ')) > 0:
+            visibilidade = "mil e quatrocentos"
+        elif (linha.find(' 1300 ')) > 0:
+            visibilidade = " mil e trezentos"
+        elif (linha.find(' 1200 ')) > 0:
+            visibilidade = "mil e duzentos"
+        elif (linha.find(' 1100 ')) > 0:
+            visibilidade = "mil e cem"
+        elif (linha.find(' 1000 ')) > 0:
+            visibilidade = " mil"
+
+        elif (linha.find(' 0900 ')) > 0:
+            visibilidade = "novecentos"
+        elif (linha.find(' 0800 ')) > 0:
+            visibilidade = "oitocentos"
+        elif (linha.find(' 0700 ')) > 0:
+            visibilidade = "setecentos"
+        elif (linha.find(' 0600 ')) > 0:
+            visibilidade = "seiscentos"
+        elif (linha.find(' 0500 ')) > 0:
+            visibilidade = "quinhentos"
+        elif (linha.find(' 0400 ')) > 0:
+            visibilidade = "quatrocentos"
+        elif (linha.find(' 0300 ')) > 0:
+            visibilidade = "trezentos"
+        elif (linha.find(' 0200 ')) > 0:
+            visibilidade = "duzentos"
+        elif (linha.find(' 010 ')) > 0:
+            visibilidade = " cem"
+        elif (linha.find(' 0050 ')) > 0:
+            visibilidade = "cinquenta"
+        elif (linha.find(' VV001 ')) > 0:
+            visibilidade = "Visibilidade vertical zero zero um"
+        else:
+            visibilidade=""
+        return visibilidade
+    def obter_teto(linha):
+        if linha=="1500":
+            teto="mil e quinhentos pés"
+
+        elif linha=="1400":
+            teto="mil e quatrocentos pés"
+        elif linha == "1300":
+            teto = "mil e trezentos pés"
+        elif linha == "1200":
+            teto = "mil e duzentos pés"
+        elif linha=="1100":
+            teto="mil e cem pés"
+        elif linha == "1000":
+            teto = "mil  pés"
+        elif linha == "900":
+            teto = "novecentos pés"
+        elif linha == "800":
+            teto = "oitocentos pés"
+        elif linha == "700":
+            teto = "setecentos pés"
+        elif linha == "600":
+            teto = "seiscentos pés"
+        elif linha == "500":
+            teto = "quinhentos pés"
+        elif linha == "400":
+            teto = "quatrocentos pés"
+        elif linha == "300":
+            teto = "trezentos pés"
+        elif linha == "200":
+            teto = "duzentos pés"
+        elif linha == "100":
+            teto = "cem pés"
+        return teto
     def destacar_linha(row):
+        tempopresente=""
+        friend = pyttsx3.init()
+        if row['Localidade'].find('SB') > 0:
+            nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
+            #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
+
+            friend.say("Atenção " + nome_estacao)
+
+
+
+
         # Define a cor de fundo e do texto conforme a condição
-        if row['Localidade'].find('SBJI') > 0:
-            PPP=1
+
         if row['Localidade'].find('BKN') > 0 or row['Localidade'].find('OVC') > 0:
             if (row['Localidade'].find('BKN') )> 0:
 
 
                 if int(row['Localidade'][row['Localidade'].find('BKN')+3:(row['Localidade'].find('BKN')+6)]) <=15:
-
+                    #friend = pyttsx3.init()
+                    teto=obter_teto(str(int(row['Localidade'][row['Localidade'].find('BKN')+3:(row['Localidade'].find('BKN')+6)])*100))
+                    friend.say(teto)
+                    #friend.say("Teto de"+ str(int(row['Localidade'][row['Localidade'].find('BKN')+3:(row['Localidade'].find('BKN')+6)])*100)+"pés")
+                    visibilidade=obter_visibilidade(row['Localidade'])
+                    if visibilidade !="":
+                        friend.say(visibilidade+"metros")
+                    tempopresente = obter_tempopresente(row['Localidade'])
+                    friend.say(tempopresente)
+                    friend.runAndWait()
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
             else:
                 if int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) <= 15:
+                    teto = obter_teto(str(int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) * 100))
+                    friend.say(teto)
+
+                    #friend.say("Teto de" + str(int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) * 100) + "pés")
+                    visibilidade = obter_visibilidade(row['Localidade'])
+                    if visibilidade !="":
+                        friend.say(visibilidade+"metros")
+
+                    tempopresente = obter_tempopresente(row['Localidade'])
+                    friend.say(tempopresente)
+                    friend.runAndWait()
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
 
 
-        if (row['Localidade'].find(' 5000 ') > 0 or row['Localidade'].find(' 4900 ')>0 or row['Localidade'].find(' 4800 ') > 0\
-                or row['Localidade'].find(' 4700 ')>0 or row['Localidade'].find(' 4600 ') > 0\
-                or row['Localidade'].find(' 4500 ')>0 or row['Localidade'].find(' 4400 ') > 0\
-                or row['Localidade'].find(' 4300 ')>0 or row['Localidade'].find(' 4200 ') > 0\
-                or row['Localidade'].find(' 4100 ')>0 or row['Localidade'].find(' 4000 ') > 0\
-                or row['Localidade'].find(' 3900 ')>0 or row['Localidade'].find(' 3800 ') > 0\
-                or row['Localidade'].find(' 3500 ')>0 or row['Localidade'].find(' 3400 ') > 0\
-                or row['Localidade'].find(' 3700 ')>0 or row['Localidade'].find(' 3600 ') > 0\
-                or row['Localidade'].find(' 3300 ')>0 or row['Localidade'].find(' 3200 ') > 0\
-                or row['Localidade'].find(' 3100 ')>0 or row['Localidade'].find(' 3000 ') > 0\
-                or row['Localidade'].find(' 2900 ')>0 or row['Localidade'].find(' 2800 ') > 0\
-                or row['Localidade'].find(' 2700 ')>0 or row['Localidade'].find(' 2600 ') > 0\
-                or row['Localidade'].find(' 2500 ')>0 or row['Localidade'].find(' 2400 ') > 0\
-                or row['Localidade'].find(' 2300 ')>0 or row['Localidade'].find(' 2200 ') > 0\
-                or row['Localidade'].find(' 2100 ')>0 or row['Localidade'].find(' 2000 ') > 0\
-                or row['Localidade'].find(' 1900 ')>0 or row['Localidade'].find(' 1800 ') > 0\
-                or row['Localidade'].find(' 1700 ')>0 or row['Localidade'].find(' 1600 ') > 0\
-                or row['Localidade'].find(' 1500 ')>0 or row['Localidade'].find(' 1400 ') > 0\
-                or row['Localidade'].find(' 1300 ')>0 or row['Localidade'].find(' 1200 ') > 0\
-                or row['Localidade'].find(' 1100 ')>0 or row['Localidade'].find(' 1000 ') > 0\
-                or row['Localidade'].find(' 0900 ')>0 or row['Localidade'].find(' 0800 ') > 0\
-                or row['Localidade'].find(' 0700 ')>0 or row['Localidade'].find(' 0600 ') > 0\
-                or row['Localidade'].find(' 0500 ')>0 or row['Localidade'].find(' 0400 ') > 0\
-                or row['Localidade'].find(' 0300 ')>0 or row['Localidade'].find(' 0200 ') > 0\
-                or row['Localidade'].find(' 0100 ')>0 or row['Localidade'].find(' 0050 ') > 0): #and row['Localidade'].find('KT')<=0:
-
-            return ['background-color: #fff3cd; color: #856404'] * len(row)
-            #else:
-        if (row['Localidade'].find('RA') > 0 or row['Localidade'].find('TCU') > 0 or row['Localidade'].find('-RA') > 0\
-                        or row['Localidade'].find('VCTS')>0 or row['Localidade'].find('TS') > 0 \
-                        or row['Localidade'].find('+RA') > 0 or row['Localidade'].find('+SHRA') > 0 \
-                        or row['Localidade'].find('-SHRA') > 0 or row['Localidade'].find('SHRA') > 0 \
-                        or row['Localidade'].find('+DZ') > 0 or row['Localidade'].find('-DZ') > 0 \
-                        or row['Localidade'].find('DZ')>0 or row['Localidade'].find('BCFG') > 0):
+        # if (row['Localidade'].find(' 5000 ') > 0 or row['Localidade'].find(' 4900 ')>0 or row['Localidade'].find(' 4800 ') > 0\
+        #         or row['Localidade'].find(' 4700 ')>0 or row['Localidade'].find(' 4600 ') > 0\
+        #         or row['Localidade'].find(' 4500 ')>0 or row['Localidade'].find(' 4400 ') > 0\
+        #         or row['Localidade'].find(' 4300 ')>0 or row['Localidade'].find(' 4200 ') > 0\
+        #         or row['Localidade'].find(' 4100 ')>0 or row['Localidade'].find(' 4000 ') > 0\
+        #         or row['Localidade'].find(' 3900 ')>0 or row['Localidade'].find(' 3800 ') > 0\
+        #         or row['Localidade'].find(' 3500 ')>0 or row['Localidade'].find(' 3400 ') > 0\
+        #         or row['Localidade'].find(' 3700 ')>0 or row['Localidade'].find(' 3600 ') > 0\
+        #         or row['Localidade'].find(' 3300 ')>0 or row['Localidade'].find(' 3200 ') > 0\
+        #         or row['Localidade'].find(' 3100 ')>0 or row['Localidade'].find(' 3000 ') > 0\
+        #         or row['Localidade'].find(' 2900 ')>0 or row['Localidade'].find(' 2800 ') > 0\
+        #         or row['Localidade'].find(' 2700 ')>0 or row['Localidade'].find(' 2600 ') > 0\
+        #         or row['Localidade'].find(' 2500 ')>0 or row['Localidade'].find(' 2400 ') > 0\
+        #         or row['Localidade'].find(' 2300 ')>0 or row['Localidade'].find(' 2200 ') > 0\
+        #         or row['Localidade'].find(' 2100 ')>0 or row['Localidade'].find(' 2000 ') > 0\
+        #         or row['Localidade'].find(' 1900 ')>0 or row['Localidade'].find(' 1800 ') > 0\
+        #         or row['Localidade'].find(' 1700 ')>0 or row['Localidade'].find(' 1600 ') > 0\
+        #         or row['Localidade'].find(' 1500 ')>0 or row['Localidade'].find(' 1400 ') > 0\
+        #         or row['Localidade'].find(' 1300 ')>0 or row['Localidade'].find(' 1200 ') > 0\
+        #         or row['Localidade'].find(' 1100 ')>0 or row['Localidade'].find(' 1000 ') > 0\
+        #         or row['Localidade'].find(' 0900 ')>0 or row['Localidade'].find(' 0800 ') > 0\
+        #         or row['Localidade'].find(' 0700 ')>0 or row['Localidade'].find(' 0600 ') > 0\
+        #         or row['Localidade'].find(' 0500 ')>0 or row['Localidade'].find(' 0400 ') > 0\
+        #         or row['Localidade'].find(' 0300 ')>0 or row['Localidade'].find(' 0200 ') > 0\
+        #         or row['Localidade'].find(' 0100 ')>0 or row['Localidade'].find(' 0050 ') > 0):
+        #     #and row['Localidade'].find('KT')<=0:
+        #     friend.say("Visibilidade" +row['Localidade'][row['Localidade'].find('KT')+2:row['Localidade'].find('KT')+7]+" metros")
+        visibilidade = obter_visibilidade(row['Localidade'])
+        if visibilidade != "":
+            friend.say(visibilidade + "metros")
+            tempopresente = obter_tempopresente(row['Localidade'])
+            friend.say(tempopresente)
+            friend.runAndWait()
             return ['background-color: #d1e7dd; color: #0f5132'] * len(row)
+            #friend.runAndWait()
+
+            #return ['background-color: #fff3cd; color: #856404'] * len(row)
+            #else:
+
+        # if (row['Localidade'].find('RA') > 0 or row['Localidade'].find('TCU') > 0 or row['Localidade'].find('-RA') > 0\
+        #                 or row['Localidade'].find('VCTS')>0 or row['Localidade'].find('TS') > 0 \
+        #                 or row['Localidade'].find('+RA') > 0 or row['Localidade'].find('+SHRA') > 0 \
+        #                 or row['Localidade'].find('-SHRA') > 0 or row['Localidade'].find('SHRA') > 0 \
+        #                 or row['Localidade'].find('+DZ') > 0 or row['Localidade'].find('-DZ') > 0 \
+        #                 or row['Localidade'].find('DZ')>0 or row['Localidade'].find('BCFG') > 0 or row['Localidade'].find('FU') > 0):
+        #     return ['background-color: #d1e7dd; color: #0f5132'] * len(row)
+        tempopresente = obter_tempopresente(row['Localidade'])
+        if tempopresente!="":
+            friend.say(tempopresente)
+            friend.runAndWait()
+
+            return ['background-color: #d1e7dd; color: #0f5132'] * len(row)
+
+
         else:
             return ['background-color: transparent; color: #000000'] * len(row)
 
