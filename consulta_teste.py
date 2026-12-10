@@ -345,7 +345,7 @@ def main():
             tts.write_to_fp(audio_bytes)
             audio_bytes.seek(0)
 
-  st.audio(audio_bytes, format="audio/mp3", autoplay=True)
+            st.audio(audio_bytes, format="audio/mp3", autoplay=True)
             
             
            
