@@ -10,6 +10,7 @@ virocon
 lxml
 fpdf2
 pyttsx3
+gTTS
 
 
 
