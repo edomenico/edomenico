@@ -345,7 +345,8 @@ def main():
         placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
         
     def destacar_linha(row):
-        
+        placeholder_audio = st.empty()
+
         tempopresente=""
         friend = pyttsx3.init()
         if row['Localidade'].find('SB') > 0:
