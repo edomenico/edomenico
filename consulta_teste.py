@@ -367,7 +367,7 @@ def main():
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
                 
             
-            texto=("Atenção " + nome_estacao)
+        texto=("Atenção " + nome_estacao)
             #placeholder_audio = st.empty()
             #texto = ("Olá, testando áudio no Streamlit.")
             #tts = gTTS(text=texto, lang="pt", tld="com.br")
