@@ -840,6 +840,7 @@ st.set_page_config(
         layout="wide",
     )
 #st.session_state
+texto=""
 main()
 
 
