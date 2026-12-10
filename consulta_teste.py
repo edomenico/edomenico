@@ -22,7 +22,7 @@ import hashlib
 
 
 def main():
-    iii=0
+    
     def obter_tempopresente(linha):
         tempo_presente=""
 
@@ -338,7 +338,7 @@ def main():
         tempopresente=""
         friend = pyttsx3.init()
         if row['Localidade'].find('SB') > 0:
-            iii=iii+1
+            
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
             texto = ("Olá, testando áudio no Streamlit.")
@@ -346,9 +346,9 @@ def main():
             audio_bytes = io.BytesIO()
             tts.write_to_fp(audio_bytes)
             audio_bytes.seek(0)
-            st.audio(audio_bytes, format="audio/mp3", key=f"audio_{iii}", autoplay=True)
+            #st.audio(audio_bytes, format="audio/mp3", key=f"audio_{iii}", autoplay=True)
 
-            #st.audio(audio_bytes, format="audio/mp3", autoplay=True)
+            st.audio(audio_bytes, format="audio/mp3", autoplay=True)
             
             
            
