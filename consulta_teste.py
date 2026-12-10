@@ -869,6 +869,7 @@ def main():
                 #st.dataframe(df[["Localidade", "Data/hora"]] , hide_index=True)
                 #st.dataframe(df, use_container_width=True,height=1000,hide_index=True)
                 df = df.reset_index(drop=True)
+                textogeral=""
                 df_estilizado = df.style.apply(destacar_linha, axis=1)
                 audio(textogeral)
                 st.dataframe(df_estilizado,use_container_width=True,height=1000,hide_index=True)
