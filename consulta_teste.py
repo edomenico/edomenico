@@ -13,7 +13,7 @@ from streamlit.web import cli as stcli
 import streamlit as st
 import pyttsx3
 from gtts import gTTS
-global estacao, df,texto,iii
+global estacao, df,textogeral,iii
 # from csv2pdf import convert
 # from io import BytesIO
 
@@ -336,13 +336,14 @@ def main():
         return teto
     def audio(texto):
         placeholder_audio = st.empty()
+        textogeral=textogeral+texto
         
         tts = gTTS(text=texto, lang="pt", tld="com.br")
         audio_bytes = io.BytesIO()
         tts.write_to_fp(audio_bytes)
         audio_bytes.seek(0)
             
-        placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
+        placeholder_audio.audio(audio_bytes, format="audio/mp3")#, autoplay=True)
         
     def destacar_linha(row):
         placeholder_audio = st.empty()
@@ -744,6 +745,7 @@ def main():
 
     clicou = False
     st.set_page_config(layout="wide")
+    textogeral=""
     while True:
         with st.sidebar:
             with st.container(border=True):
@@ -868,6 +870,7 @@ def main():
                 #st.dataframe(df, use_container_width=True,height=1000,hide_index=True)
                 df = df.reset_index(drop=True)
                 df_estilizado = df.style.apply(destacar_linha, axis=1)
+                audio(textogeral)
                 st.dataframe(df_estilizado,use_container_width=True,height=1000,hide_index=True)
                 # st.dataframe(df.set_index(df.columns[0]))
 
