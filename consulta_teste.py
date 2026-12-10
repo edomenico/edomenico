@@ -364,7 +364,7 @@ def main():
             
              
             
-            placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
+            placeholder_audio.audio(audio_bytes, format="audio/mp3")#, autoplay=True)
             
             
             
