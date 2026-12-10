@@ -346,7 +346,8 @@ def main():
             audio_bytes = io.BytesIO()
             tts.write_to_fp(audio_bytes)
             audio_bytes.seek(0)
-            st.audio(audio_bytes, format="audio/mp3", key=f"audio_{uuid.uuid4()}")
+            #st.audio(audio_bytes, format="audio/mp3", key=f"audio_{uuid.uuid4()}")
+            st.audio(audio_bytes, format="audio/mpeg", key=f"audio_{uuid.uuid4()}")
 
             #st.audio(audio_bytes, format="audio/mp3", autoplay=True)
             
