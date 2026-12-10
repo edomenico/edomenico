@@ -335,6 +335,7 @@ def main():
             teto = "cem pés"
         return teto
     def audio(texto):
+        placeholder_audio = st.empty()
         
         tts = gTTS(text=texto, lang="pt", tld="com.br")
         audio_bytes = io.BytesIO()
@@ -347,7 +348,7 @@ def main():
         tempopresente=""
         friend = pyttsx3.init()
         if row['Localidade'].find('SB') > 0:
-            placeholder_audio = st.empty()
+            
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
             texto = ("Olá, testando áudio no Streamlit.")
