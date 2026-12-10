@@ -11,6 +11,7 @@ from streamlit import runtime
 
 from streamlit.web import cli as stcli
 import streamlit as st
+import pyttsx3
 
 global estacao, df
 # from csv2pdf import convert
