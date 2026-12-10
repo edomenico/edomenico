@@ -353,7 +353,7 @@ def main():
            
             
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
-            if (row['Localidade'].find('SKKW') )> 0:
+            if (row['Localidade'].find('SSKW') )> 0:
                 nome_estacao="Cacoal"
             if (row['Localidade'].find('SWPI'))> 0:
                 nome_estacao="Parintins"
