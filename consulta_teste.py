@@ -353,15 +353,15 @@ def main():
            
             
             #nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
-        if (row['Localidade'].find('SSKW') )> 0:
+        if row['Localidade'].find('SSKW') > 0:
             nome_estacao="Cacoal"
-        elif (row['Localidade'].find('SWPI'))> 0:
+        elif row['Localidade'].find('SWPI')> 0:
             nome_estacao="Parintins"
-        elif (row['Localidade'].find('SWEI') )> 0:
+        elif row['Localidade'].find('SWEI')> 0:
             nome_estacao="Eurinepé"
-        elif (row['Localidade'].find('SWGN') )> 0:
+        elif row['Localidade'].find('SWGN') > 0:
             nome_estacao="Araguaina"
-        elif (row['Localidade'].find('SNRU') )> 0:
+        elif row['Localidade'].find('SNRU')> 0:
             nome_estacao="Caruaru"
         elif row['Localidade'].find('SB') > 0:
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
