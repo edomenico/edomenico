@@ -339,14 +339,14 @@ def main():
         if row['Localidade'].find('SB') > 0:
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
-            arquivo_audio = "saida_voz.mp3"
-            texto=("Atenção " + nome_estacao)
-            engine = pyttsx3.init()
-            engine.setProperty('rate', 160)
-            engine.save_to_file(texto, arquivo_audio)
-            engine.runAndWait()
-            if os.path.exists(arquivo_audio):
-                st.audio(arquivo_audio, format="audio/mp3", autoplay=True)
+            texto = "Olá! Esta é uma voz em português."
+
+            
+            tts = gTTS(text=texto, lang="pt", tld="com.br")
+            fp = io.BytesIO()
+            tts.write_to_fp(fp)
+            fp.seek(0)
+            st.audio(fp, format="audio/mp3")
             friend.say("Atenção " + nome_estacao)
 
 
