@@ -338,7 +338,7 @@ def main():
         tempopresente=""
         friend = pyttsx3.init()
         if row['Localidade'].find('SB') > 0:
-            
+            placeholder_audio = st.empty()
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
             texto = ("Olá, testando áudio no Streamlit.")
@@ -347,8 +347,8 @@ def main():
             tts.write_to_fp(audio_bytes)
             audio_bytes.seek(0)
             #st.audio(audio_bytes, format="audio/mp3", key=f"audio_{uuid.uuid4()}")
-            st.audio(audio_bytes, format="audio/mpeg", key=f"audio_{uuid.uuid4()}")
-
+            #st.audio(audio_bytes, format="audio/mpeg", key=f"audio_{uuid.uuid4()}")
+            placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
             #st.audio(audio_bytes, format="audio/mp3", autoplay=True)
             
             
