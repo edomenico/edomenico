@@ -344,6 +344,12 @@ def main():
     
             # Inicializa o motor (no Linux/Streamlit Cloud ele usará o espeak-ng)
             engine = pyttsx3.init()
+            vozes = engine.getProperty('voices')
+        for voz in vozes:
+            # Procura por 'pt' ou 'portuguese' no ID ou nome da voz
+            if 'portuguese' in voz.name.lower() or 'pt' in voz.id.lower():
+                engine.setProperty('voice', voz.id)
+                break
             
             # Opcional: ajustar velocidade ou voz
             engine.setProperty('rate', 160)
