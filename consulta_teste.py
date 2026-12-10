@@ -342,7 +342,7 @@ def main():
         tts.write_to_fp(audio_bytes)
         audio_bytes.seek(0)
             
-        placeholder_audio.audio(audio_bytes, format="audio/mp3")#, autoplay=True)
+        placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
         
     def destacar_linha(row):
         placeholder_audio = st.empty()
