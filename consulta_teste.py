@@ -345,11 +345,11 @@ def main():
         placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
         
     def destacar_linha(row):
-        
+        placeholder_audio = st.empty()
         tempopresente=""
         friend = pyttsx3.init()
         if row['Localidade'].find('SB') > 0:
-            placeholder_audio = st.empty()
+            
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
             #if (row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]) =='SN':
             
