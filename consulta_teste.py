@@ -171,7 +171,7 @@ def main():
         elif nome == 'SO':
             nome_extenso = "Sorriso"
         elif nome == 'SI':
-            nome_extenso = "Sinope"
+            nome_extenso = "Sinop"
         elif nome == 'AT':
             nome_extenso = "Alta Floresta"
         elif nome == 'IH':
