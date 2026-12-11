@@ -292,7 +292,7 @@ def main():
             visibilidade = "trezentos"
         elif (linha.find(' 0200 ')) > 0:
             visibilidade = "duzentos"
-        elif (linha.find(' 010 ')) > 0:
+        elif (linha.find(' 0100 ')) > 0:
             visibilidade = " cem"
         elif (linha.find(' 0050 ')) > 0:
             visibilidade = "cinquenta"
