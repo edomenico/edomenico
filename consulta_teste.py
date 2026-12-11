@@ -345,6 +345,9 @@ def main():
             
         placeholder_audio.audio(audio_bytes, format="audio/mp3")#, autoplay=True)
         
+    #def destacar_linha(row, cor_escolhida):
+        
+        #cor_escolhida["cor"] = "verde"
     def destacar_linha(row):
         placeholder_audio = st.empty()
 
@@ -869,8 +872,8 @@ def main():
                 #st.dataframe(df[["Localidade", "Data/hora"]] , hide_index=True)
                 #st.dataframe(df, use_container_width=True,height=1000,hide_index=True)
                 df = df.reset_index(drop=True)
-                
-                
+                #cor_escolhida = {"cor":"lightgreen"}
+                #df_estilizado=df.style.apply(lambda linha: destacar_linha(linha,cor_escolhida),axis=1)
                 df_estilizado = df.style.apply(destacar_linha, axis=1)
                 
                 st.dataframe(df_estilizado,use_container_width=True,height=1000,hide_index=True)
