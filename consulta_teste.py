@@ -372,6 +372,7 @@ def main():
                 
             
         texto_estacao=("Atenção " + nome_estacao + " ")
+        texto=""
             #placeholder_audio = st.empty()
             #texto = ("Olá, testando áudio no Streamlit.")
             #tts = gTTS(text=texto, lang="pt", tld="com.br")
