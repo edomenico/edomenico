@@ -497,6 +497,7 @@ def main():
 
 
         else:
+            junta_audio["audio"] = ""
             return ['background-color: transparent; color: #000000'] * len(row)
 
         #return ['background-color: transparent; color: #000000'] * len(row)
