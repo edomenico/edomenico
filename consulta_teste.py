@@ -403,7 +403,7 @@ def main():
                     #friend = pyttsx3.init()
                     teto=obter_teto(str(int(row['Localidade'][row['Localidade'].find('BKN')+3:(row['Localidade'].find('BKN')+6)])*100))
                     friend.say(teto)
-                    texto=texto+" "+teto
+                    texto=texto_estacao+texto+" "+teto
                     #friend.say("Teto de"+ str(int(row['Localidade'][row['Localidade'].find('BKN')+3:(row['Localidade'].find('BKN')+6)])*100)+"pés")
                     visibilidade=obter_visibilidade(row['Localidade'])
                     if visibilidade !="":
@@ -411,16 +411,16 @@ def main():
                         texto=texto+" "+(visibilidade+"metros")
                     tempopresente = obter_tempopresente(row['Localidade'])
                     friend.say(tempopresente)
-                    texto=texto+" "+(tempopresente)
+                    texto=texto_estacao+texto+" "+(tempopresente)
                     friend.runAndWait()
-                    junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
+                    junta_audio["audio"] = junta_audio["audio"] + texto
                     #audio(texto)
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
             else:
                 if int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) <= 15:
                     teto = obter_teto(str(int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) * 100))
                     friend.say(teto)
-                    texto=texto+teto
+                    texto=texto_estacao+texto+teto
 
                     #friend.say("Teto de" + str(int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) * 100) + "pés")
                     visibilidade = obter_visibilidade(row['Localidade'])
@@ -429,9 +429,9 @@ def main():
 
                     tempopresente = obter_tempopresente(row['Localidade'])
                     friend.say(tempopresente)
-                    texto=texto+tempopresente
+                    texto=texto_estacao+texto+tempopresente
                     #audio(texto)
-                    junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
+                    junta_audio["audio"] = junta_audio["audio"] + texto
                     friend.runAndWait()
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
 
@@ -469,8 +469,8 @@ def main():
             texto=texto+(visibilidade + "metros")
             tempopresente = obter_tempopresente(row['Localidade'])
             friend.say(tempopresente)
-            texto=texto+tempopresente
-            junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
+            texto=texto_estacao+texto+tempopresente
+            junta_audio["audio"] = junta_audio["audio"] + texto
             #audio(texto)
             friend.runAndWait()
             return ['background-color: #d1e7dd; color: #0f5132'] * len(row)
@@ -489,8 +489,8 @@ def main():
         tempopresente = obter_tempopresente(row['Localidade'])
         if tempopresente!="":
             friend.say(tempopresente)
-            texto=texto+tempopresente
-            junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
+            texto=texto_estacao+texto+tempopresente
+            junta_audio["audio"] = junta_audio["audio"] + texto
             #audio(texto)
             friend.runAndWait()
 
