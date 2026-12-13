@@ -371,7 +371,7 @@ def main():
             nome_estacao=obter_estacao((row['Localidade'][row['Localidade'].find('SB') + 2:row['Localidade'].find('SB') + 4]))
                 
             
-        texto=("Atenção " + nome_estacao + " ")
+        texto_estacao=("Atenção " + nome_estacao + " ")
             #placeholder_audio = st.empty()
             #texto = ("Olá, testando áudio no Streamlit.")
             #tts = gTTS(text=texto, lang="pt", tld="com.br")
@@ -379,7 +379,7 @@ def main():
             #tts.write_to_fp(audio_bytes)
             #audio_bytes.seek(0)
             #audio(texto)
-        junta_audio["audio"] = junta_audio["audio"] +texto
+        #junta_audio["audio"] = junta_audio["audio"] +texto
             
              
             
@@ -412,7 +412,7 @@ def main():
                     friend.say(tempopresente)
                     texto=texto+" "+(tempopresente)
                     friend.runAndWait()
-                    junta_audio["audio"] = junta_audio["audio"] + texto
+                    junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
                     #audio(texto)
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
             else:
@@ -430,7 +430,7 @@ def main():
                     friend.say(tempopresente)
                     texto=texto+tempopresente
                     #audio(texto)
-                    junta_audio["audio"] = junta_audio["audio"] + texto
+                    junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
                     friend.runAndWait()
                     return ['background-color: #ffcccc; color: #900000'] * len(row)
 
@@ -469,7 +469,7 @@ def main():
             tempopresente = obter_tempopresente(row['Localidade'])
             friend.say(tempopresente)
             texto=texto+tempopresente
-            junta_audio["audio"] = junta_audio["audio"] + texto
+            junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
             #audio(texto)
             friend.runAndWait()
             return ['background-color: #d1e7dd; color: #0f5132'] * len(row)
@@ -489,7 +489,7 @@ def main():
         if tempopresente!="":
             friend.say(tempopresente)
             texto=texto+tempopresente
-            junta_audio["audio"] = junta_audio["audio"] + texto
+            junta_audio["audio"] = texto_estacao+junta_audio["audio"] + texto
             #audio(texto)
             friend.runAndWait()
 
@@ -497,7 +497,7 @@ def main():
 
 
         else:
-            junta_audio["audio"] = ""
+            #junta_audio["audio"] = ""
             return ['background-color: transparent; color: #000000'] * len(row)
 
         #return ['background-color: transparent; color: #000000'] * len(row)
