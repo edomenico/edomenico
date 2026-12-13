@@ -348,7 +348,7 @@ def main():
     #def destacar_linha(row, cor_escolhida):
         
         #cor_escolhida["cor"] = "verde"
-    def destacar_linha(row):
+    def destacar_linha(row, junta_audio):
         placeholder_audio = st.empty()
 
         tempopresente=""
