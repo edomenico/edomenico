@@ -884,7 +884,9 @@ def main():
                 df_estilizado=df.style.apply(lambda linha: destacar_linha(linha,junta_audio),axis=1)
                 
                 st.dataframe(df_estilizado,use_container_width=True,height=1000,hide_index=True)
-                if (junta_audio["audio"]) !="":
+                if (junta_audio["audio"]) == "":
+                    aaaa=1
+                else:
                     audio(junta_audio["audio"])
                 # st.dataframe(df.set_index(df.columns[0]))
 
