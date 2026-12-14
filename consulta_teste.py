@@ -867,56 +867,41 @@ def main():
 
         break
 
-    while True:
-        area=2
-        pdf = consulta(tipo, datai, horai, dataf, horaf, area)
-        clicou = True
+    if tipo == "Metar" or tipo == "TAF":
 
-        df = pd.read_csv("metarteste.csv")
-        df.to_csv("arquivo_limpo.csv", index=False)
-        df = pd.read_csv("arquivo_limpo.csv")
-        df.drop(columns=["Data", "Mensagem"], inplace=True)
-        df.index = [""] * len(df)
+        if clicou:
+            # df = pd.read_csv("metarteste.csv")
+            # df.to_csv("arquivo_limpo.csv", index=False)
+            # df = pd.read_csv("arquivo_limpo.csv")
 
-        if  tipo == "Metar" or tipo == "TAF" or tipo == "Metar2":
+            # df.index = [""] * len(df)
+            # df.columns = [""] * len(df.columns)
 
-            if clicou:
-                # df = pd.read_csv("metarteste.csv")
-                # df.to_csv("arquivo_limpo.csv", index=False)
-                # df = pd.read_csv("arquivo_limpo.csv")
+            if tipo == "Metar":
 
-                # df.index = [""] * len(df)
-                # df.columns = [""] * len(df.columns)
-
-                if tipo == "Metar":
-
-                    #st.dataframe(df, height=1000, hide_index=True)
-                    #st.dataframe(df[["Localidade", "Tipo"]] , hide_index=True)
-                    df = df.reset_index(drop=True)
-                    valor_limite = 15
-                    junta_audio = {"audio":""}
-                    #df_estilizado = df.style.apply(lambda linha:destacar_linha, te,axis=1)
-                    df_estilizado=df.style.apply(lambda linha: destacar_linha(linha,junta_audio),axis=1)
-
-                    st.dataframe(df_estilizado)
-                    if (junta_audio["audio"]) == "":
-                        aaaa=1
-                    else:
-                        audio(junta_audio["audio"])
-                    #audio(junta_audio["audio"])
-                    a=1
-                    # st.dataframe(df.set_index(df.columns[0]))
-
-                elif tipo=='TAF':
-                    st.dataframe(df, use_container_width=True,  height=1000, hide_index=True)
+                #st.dataframe(df, height=1000, hide_index=True)
+                #st.dataframe(df[["Localidade", "Data/hora"]] , hide_index=True)
+                #st.dataframe(df, use_container_width=True,height=1000,hide_index=True)
+                df = df.reset_index(drop=True)
+                #cor_escolhida = {"cor":"lightgreen"}
+                #df_estilizado=df.style.apply(lambda linha: destacar_linha(linha,cor_escolhida),axis=1)
+                junta_audio = {"audio":""}
+                df_estilizado=df.style.apply(lambda linha: destacar_linha(linha,junta_audio),axis=1)
+                
+                st.dataframe(df_estilizado,use_container_width=True,height=1000,hide_index=True)
+                if (junta_audio["audio"]) == "":
+                    aaaa=1
                 else:
-                    dff = trata_redemet(area,df)
-                    dff["gust"] = pd.to_numeric(dff["gust"], errors="coerce")
-                    dff["vis"] = pd.to_numeric(dff["vis"], errors="coerce")
+                    audio(junta_audio["audio"])
+                # st.dataframe(df.set_index(df.columns[0]))
 
-                    st.dataframe(df, use_container_width=True, height=3000, hide_index=True)
+            else:
+                st.dataframe(df, use_container_width=True,row_height=80,height=1000,hide_index=True)
 
-        time.sleep(60)
+            # st.table(df, width="stretch")
+            html = df.to_html(index=False)
+            # convert("arquivo_limpo.csv", "relatorio.pdf", orientation="L", delimiter=";")
+            # clicou=False
             
            
 
@@ -930,6 +915,12 @@ st.set_page_config(
 #st.session_state
 
 main()
+
+
+
+
+
+
 
 
 
