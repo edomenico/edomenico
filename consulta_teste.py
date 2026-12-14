@@ -432,7 +432,8 @@ def main():
 
                     tempopresente = obter_tempopresente(row['Localidade'])
                     friend.say(tempopresente)
-                    texto=texto_estacao+texto+tempopresente
+                     #texto=texto_estacao+texto+" "+(tempopresente)
+                    texto=texto+" "+(tempopresente)
                     #audio(texto)
                     junta_audio["audio"] = junta_audio["audio"] + texto
                     friend.runAndWait()
