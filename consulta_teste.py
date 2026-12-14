@@ -411,7 +411,8 @@ def main():
                         texto=texto+" "+(visibilidade+"metros")
                     tempopresente = obter_tempopresente(row['Localidade'])
                     friend.say(tempopresente)
-                    texto=texto_estacao+texto+" "+(tempopresente)
+                    #texto=texto_estacao+texto+" "+(tempopresente)
+                    texto=texto+" "+(tempopresente)
                     friend.runAndWait()
                     junta_audio["audio"] = junta_audio["audio"] + texto
                     #audio(texto)
@@ -425,7 +426,8 @@ def main():
                     #friend.say("Teto de" + str(int(row['Localidade'][row['Localidade'].find('OVC') + 3:(row['Localidade'].find('OVC') + 6)]) * 100) + "pés")
                     visibilidade = obter_visibilidade(row['Localidade'])
                     if visibilidade !="":
-                        friend.say(visibilidade+"metros")
+                    friend.say(visibilidade+"metros")
+                        
 
                     tempopresente = obter_tempopresente(row['Localidade'])
                     friend.say(tempopresente)
