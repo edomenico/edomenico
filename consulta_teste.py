@@ -868,6 +868,7 @@ def main():
         break
 
     while True:
+        area=2
         pdf = consulta(tipo, datai, horai, dataf, horaf, area)
         clicou = True
 
