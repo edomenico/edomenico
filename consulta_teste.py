@@ -867,6 +867,7 @@ def main():
 
         break
     while True:
+        st.rerun()
         pdf = consulta(tipo, datai, horai, dataf, horaf, area)
         clicou = True
 
@@ -911,7 +912,7 @@ def main():
                 html = df.to_html(index=False)
                 # convert("arquivo_limpo.csv", "relatorio.pdf", orientation="L", delimiter=";")
                 # clicou=False
-        break
+        
         time.sleep(60)    
            
 
