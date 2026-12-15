@@ -344,7 +344,8 @@ def main():
         audio_bytes.seek(0)
             
         placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
-        time.sleep(30)
+        tempo_estimado = (len(texto) / 12) + 1.5
+        time.sleep(tempo_estimado)
 
           # Limpa o placeholder (remove o player da interface)
         placeholder_audio.empty()
