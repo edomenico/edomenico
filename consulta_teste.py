@@ -919,7 +919,7 @@ def main():
                 # clicou=False
         
         time.sleep(60) 
-        #st.rerun()
+        st.rerun()
            
 
             
