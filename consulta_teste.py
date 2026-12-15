@@ -344,6 +344,10 @@ def main():
         audio_bytes.seek(0)
             
         placeholder_audio.audio(audio_bytes, format="audio/mp3", autoplay=True)
+        time.sleep(tempo_espera)
+
+          # Limpa o placeholder (remove o player da interface)
+        placeholder_audio.empty()
         
     #def destacar_linha(row, cor_escolhida):
         
