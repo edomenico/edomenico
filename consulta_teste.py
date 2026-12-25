@@ -188,6 +188,8 @@ def main():
             nome_extenso = "Eduardo Gomes"
         elif nome == 'BV':
             nome_extenso = "Boa Vista"
+        else:
+            nome_extenso="SB"+nome
 
         return nome_extenso
     def obter_visibilidade(linha):
